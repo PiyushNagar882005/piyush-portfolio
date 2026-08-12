@@ -1,15 +1,10 @@
 'use client'
 
 import { useMemo } from 'react'
-import Particles from 'react-tsparticles'
-import { loadSlim } from 'tsparticles-slim'
-import type { Engine, ISourceOptions } from 'tsparticles-engine'
+import Particles from '@tsparticles/react'
+import type { ISourceOptions } from '@tsparticles/engine'
 
 export default function ParticlesBg() {
-  const particlesInit = async (engine: Engine) => {
-    await loadSlim(engine)
-  }
-
   const options: ISourceOptions = useMemo(
     () => ({
       fullScreen: {
@@ -47,8 +42,6 @@ export default function ParticlesBg() {
           enable: true,
           speed: 0.6,
           direction: 'none',
-          random: false,
-          straight: false,
           outModes: {
             default: 'out',
           },
@@ -75,7 +68,6 @@ export default function ParticlesBg() {
     <div className="absolute inset-0 pointer-events-none">
       <Particles
         id="tsparticles"
-        init={particlesInit}
         options={options}
         className="w-full h-full"
       />
